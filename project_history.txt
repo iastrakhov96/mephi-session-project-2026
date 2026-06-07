@@ -1,0 +1,105 @@
+    1  groupadd -g 4444 curators
+    2  groupadd project
+    3  useradd -m -u 5501 user1
+    4  useradd -m -u 5502 user2
+    5  useradd -m -u 5503 user3
+    6  useradd -m curator1
+    7  sudo -i
+    8  ip a
+    9  sudo nmcli connection modify netplan-enp0s1 ipv4.method auto
+   10  sudo nmcli connection down netplan-enp0s1
+   11  sudo nmcli connection up netplan-enp0s1
+   12  ip a
+   13  sudo ip addr del 192.168.1.100/24 dev enp0s1
+   14  ip a
+   15  ping -c 4 192.168.64.1
+   16  ping -c 4 8.8.8.8
+   17  ip route
+   18  sudo ip route del default
+   19  sudo ip route add default via 192.168.64.1
+   20  ip route
+   21  ping -c 4 8.8.8.8
+   22  sudo apt update
+   23  ip a
+   24  nmcli connection show netplan-enp0s1
+   25  ip a
+   26  cat /etc/netplan/*.yaml
+   27  sudo cat /etc/netplan/*.yaml
+   28  sudo nano /etc/netplan/90-NM-35138dd3-d2c7-3806-993f-43aa28405506.yaml
+   29  sudo netplan apply
+   30  ip a
+   31  sudo apt install -y nginx tcpdump libcap2-bin
+   32  nginx -v
+   33  tcpdump --version
+   34  getcap -v
+   35  sudo apt install -y rpm
+   36  cd /tmp
+   37  wget http://mirror.centos.org/centos/8-stream/BaseOS/aarch64/os/Packages/tcpdump-4.9.3-5.el8.aarch64.rpm
+   38  cd /tmp
+   39  wget https://vault.centos.org/8.5.2111/BaseOS/aarch64/os/Packages/tcpdump-4.9.3-5.el8.aarch64.rpm
+   40  sudo apt install -y dnf
+   41  cd /tmp
+   42  dnf download tcpdump
+   43  sudo dnf install -y 'dnf-command(download)'
+   44  cd /tmp
+   45  dnf download tcpdump --releasever=8
+   46  cd /tmp
+   47  apt download tcpdump
+   48  ls /tmp | grep tcpdump
+   49  cp tcpdump*.deb tcpdump.rpm
+   50  ls /tmp | grep tcpdump
+   51  lsblk
+   52  sudo poweroff
+   53  lsblk
+   54  sudo fdisk /dev/vdb
+   55  lsblk
+   56  sudo mkfs.ext4 -L MEPHI_DATA /dev/vdb1
+   57  sudo mkdir -p /data/mephi-web
+   58  sudo mount /dev/vdb1 /data/mephi-web
+   59  df -h
+   60  /dev/vdb1   ...   /data/mephi-web
+   61  sudo blkid /dev/vdb1
+   62  sudo nano /etc/fstab
+   63  sudo umount /data/mephi-web
+   64  sudo mount -a
+   65  df -h
+   66  sudo systemctl start nginx
+   67  sudo systemctl enable nginx
+   68  systemctl status nginx
+   69  journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+   70  cat /tmp/nginx_recent_logs.txt
+   71  journalctl -u nginx > /tmp/nginx_recent_logs.txt
+   72  cat /tmp/nginx_recent_logs.txt
+   73  sudo useradd -m mephi-admin
+   74  sudo passwd mephi-admin
+   75  sudo groupadd mephi-devs
+   76  sudo usermod -aG mephi-devs mephi-admin
+   77  sudo chown -R mephi-admin:mephi-devs /data/mephi-web
+   78  sudo chmod 2775 /data/mephi-web
+   79  ls -ld /data/mephi-web
+   80  getenforce
+   81  sudo apt install -y selinux-utils
+   82  getenforce
+   83  sudo chmod -R 755 /data/mephi-web
+   84  sudo chmod -s /usr/sbin/tcpdump
+   85  which tcpdump
+   86  sudo chmod -s /usr/bin/tcpdump
+   87  sudo setcap cap_net_raw,cap_net_admin+ep /usr/bin/tcpdump
+   88  getcap /usr/bin/tcpdump
+   89  sudo -u mephi-admin tcpdump --help
+   90  sudo nano /etc/ssh/denied_users
+   91  sudo nano /etc/pam.d/sshd
+   92  sudo systemctl restart ssh
+   93  sudo systemctl restart sshd
+   94  sudo apt install -y openssh-server
+   95  sudo systemctl start ssh
+   96  sudo systemctl enable ssh
+   97  sudo systemctl restart ssh
+   98  systemctl status ssh
+   99  sudo nano /data/mephi-web/index.html
+  100  curl http://localhost
+  101  curl http://192.168.64.3
+  102  sudo nano /etc/nginx/sites-available/default
+  103  sudo systemctl restart nginx
+  104  curl http://localhost
+  105  history > ~/project_history.txt
